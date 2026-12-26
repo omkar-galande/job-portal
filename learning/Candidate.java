@@ -1,38 +1,22 @@
-public class Candidate {
+public class Candidate extends User {
 
-    // Private instance variables
-    private int id;
-    private String name;
-    private String email;
+    // Candidate-specific properties
     private double cgpa;
     private int experience;
 
-    // Parameterized constructor
+    // Constructor
     public Candidate(int id, String name,
                      String email, double cgpa,
                      int experience) {
 
-        this.id = id;
-        this.name = name;
-        this.email = email;
+        // Call parent constructor
+        super(id, name, email);
 
         setCgpa(cgpa);
         setExperience(experience);
     }
 
-    // Getter methods
-    public int getId() {
-        return id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
+    // Getters
     public double getCgpa() {
         return cgpa;
     }
@@ -41,15 +25,7 @@ public class Candidate {
         return experience;
     }
 
-    // Setter methods
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
+    // Setters
     public void setCgpa(double cgpa) {
 
         if (cgpa >= 0 && cgpa <= 10) {
@@ -68,14 +44,22 @@ public class Candidate {
         }
     }
 
-    // Display candidate information
+    // Override parent method
+    @Override
     public void displayDetails() {
 
-        System.out.println("Candidate ID: " + id);
-        System.out.println("Name: " + name);
-        System.out.println("Email: " + email);
+        // Display common user information
+        super.displayDetails();
+
+        // Display candidate information
         System.out.println("CGPA: " + cgpa);
         System.out.println("Experience: " + experience);
+    }
+
+    @Override
+    public String getRole() {
+
+        return "CANDIDATE";
     }
 
     // Business logic
@@ -98,19 +82,10 @@ public class Candidate {
 
         candidate1.displayDetails();
 
+        System.out.println("Role: " +
+                candidate1.getRole());
+
         System.out.println("Eligible: " +
                 candidate1.isEligible());
-
-        // Update CGPA
-        candidate1.setCgpa(8.50);
-
-        System.out.println("Updated CGPA: " +
-                candidate1.getCgpa());
-
-        // Test invalid CGPA
-        candidate1.setCgpa(15);
-
-        System.out.println("Current CGPA: " +
-                candidate1.getCgpa());
     }
 }
